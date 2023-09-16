@@ -4,3 +4,4 @@ The M8 Game Board is an accessory board for a single board, or multi board M8 bu
 
 Here it is attached to the HD6303Y EVB board, with a 7 inch mini monitor:
 
+![](https://github.com/KenWillmott/M8-Game-Board/blob/main/IMG_20230915_113249.jpg)

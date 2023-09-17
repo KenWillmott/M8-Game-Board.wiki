@@ -11,3 +11,9 @@ Here is the test pattern program running. It configures and displays 8x8 text in
 ![video screen](https://github.com/KenWillmott/M8-Game-Board/blob/main/IMG_20230915_120120.jpg)
 
 The Graphics II mode uses most of the 16k video RAM, and is the most detailed. For this test, the sprites are disabled, but they are also available in this mode. The colour palette is much more pleasant than the one produced by simple RGB mixing of a few bits, as seen on other displays. There are several other graphics modes and a text mode, but this one uses the most memory so is good for testing. The test program is written in assembler, so it implements the minimal display data that is necessary to prove it is operating correctly - nothing fancy yet.
+
+### Special Problems
+
+The peripherals on the card must be run at or below their maximum access cycle timing values. Precise values haven't been worked out yet, but it is at least certain that the 1.0MHz bus speed of the EVB (running at 3.0MHz and using E clock stretching) is perfectly safe. Systems that run on a baud rate crystal, e.g. 7.3728, have a 1.8432MHz E clock and so only mainly 2.0MHz parts will work such as the "B" series Motorola, e.g. MC68B50. I'm reviewing timing to try to come up with a maximum bus speed that it can tolerate. In the design phase, I thought that it should run safely at 2.0MHz but the review and testing is needed.
+
+A gremlin came up - MOS/CMOS imperfect compatibility. As a result, with a CMOS processor like the HD6303, you can write the TMS9918A but you can not read reliably since it's a NMOS chip. This is really a case for all processor main boards or modules, to have TTL compatible buffers, e.g. 74HCTxx type. They can better read and write legacy NMOS peripheral IC's.

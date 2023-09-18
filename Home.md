@@ -22,5 +22,5 @@ The VDP consumes a lot of power and so gets quite hot. I found, with an extensio
 
 Graphics Mode II has display memory allocation restrictions that are not clearly documented in the manufacturer data sheet. This can't be overlooked since it is the only mode that has full 256x192 pixel address-ability for general purpose graphics. Fortunately, I was able to fully qualify those:
 
-* the Pattern Generator Table and the Pattern Colour Table must each begin on an 8k boundary. As mentioned in the data sheet, the "low order bits" of their control registers must be set to one, what isn't clear is that it is the single high order bit of each register value, determines which half of memory will be used. Thus one of them will always be "0" and the other one will be "1".
+* the Pattern Generator Table and the Pattern Colour Table must each begin on an 8k boundary. As mentioned in the data sheet, in this one special case, the "low order bits" of their control registers must be set to one, what isn't clear is that it is the single high order bit of each register value, determines which half of memory will be used. Thus one of them will always be "0" and the other one will be "1".
 * the Sprite Pattern Table and the Sprite Name Table register must point to the same 8k block of display memory, i.e. the tables must be in the same 8k block.
